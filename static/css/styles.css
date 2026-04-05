@@ -1,0 +1,40 @@
+:root {
+    --bg1: #f7fafc;
+    --bg2: #e2edf5;
+    --ink: #0f172a;
+    --accent: #0a7ea4;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background: linear-gradient(130deg, var(--bg1) 0%, var(--bg2) 100%);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 20% 10%, rgba(10, 126, 164, 0.08) 0, transparent 25%),
+                      radial-gradient(circle at 80% 0%, rgba(20, 184, 166, 0.08) 0, transparent 20%);
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    backdrop-filter: blur(2px);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: #086a89;
+    border-color: #086a89;
+}

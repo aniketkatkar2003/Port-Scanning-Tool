@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4 p-md-5">
+        <h2 class="h4 mb-3">Run a TCP Port Scan</h2>
+        <p class="text-muted mb-4">Enter a public IP address or domain and select a safe port range.</p>
+
+        <form id="scanForm" action="{{ url_for('scan') }}" method="post" novalidate>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="target" class="form-label">Target IP / Domain</label>
+                    <input type="text" class="form-control" id="target" name="target" placeholder="example.com or 93.184.216.34" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="start_port" class="form-label">Start Port</label>
+                    <input type="number" class="form-control" id="start_port" name="start_port" value="1" min="1" max="65535" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="end_port" class="form-label">End Port</label>
+                    <input type="number" class="form-control" id="end_port" name="end_port" value="1024" min="1" max="65535" required>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="banner" name="banner">
+                        <label class="form-check-label" for="banner">Enable banner grabbing (optional)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mt-4">
+                <button id="scanButton" type="submit" class="btn btn-primary px-4">Start Scan</button>
+                <div id="scanSpinner" class="spinner-border text-primary d-none" role="status" aria-hidden="true"></div>
+                <span id="scanText" class="text-muted d-none">Scanning in progress...</span>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="mt-4 small text-muted">
+    <p class="mb-1"><strong>Security Guardrails:</strong></p>
+    <p class="mb-1">- Restricted/internal addresses are blocked.</p>
+    <p class="mb-1">- Port span is capped to prevent misuse.</p>
+    <p class="mb-0">- Rate limiting is enabled on scan requests.</p>
+</section>
+{% endblock %}

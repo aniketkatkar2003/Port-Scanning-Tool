@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Scan Results</h2>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('home') }}">New Scan</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('export_results', fmt='csv') }}">Export CSV</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('export_results', fmt='txt') }}">Export TXT</a>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4"><strong>Target:</strong> {{ scan.target }}</div>
+            <div class="col-md-4"><strong>Resolved IP:</strong> {{ scan.target_ip }}</div>
+            <div class="col-md-4"><strong>Port Range:</strong> {{ scan.start_port }} - {{ scan.end_port }}</div>
+            <div class="col-md-3"><strong>Total:</strong> {{ scan.total_ports }}</div>
+            <div class="col-md-3 text-success"><strong>Open:</strong> {{ scan.open_count }}</div>
+            <div class="col-md-3 text-warning"><strong>Filtered:</strong> {{ scan.filtered_count }}</div>
+            <div class="col-md-3 text-secondary"><strong>Closed:</strong> {{ scan.closed_count }}</div>
+            <div class="col-md-12"><strong>Duration:</strong> {{ scan.duration_seconds }} seconds</div>
+        </div>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+        <h3 class="h5 mb-3">Detailed Ports</h3>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Port</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Banner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in scan.results %}
+                    <tr>
+                        <td>{{ item.port }}</td>
+                        <td>
+                            {% if item.status == 'open' %}
+                                <span class="badge text-bg-success">open</span>
+                            {% elif item.status == 'closed' %}
+                                <span class="badge text-bg-secondary">closed</span>
+                            {% else %}
+                                <span class="badge text-bg-warning">filtered</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.service }}</td>
+                        <td class="small">{{ item.banner or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
